@@ -1,0 +1,60 @@
+# ==========================================
+# Frontend (Angular & Node.js)
+# ==========================================
+# Node modules
+**/node_modules/
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+
+# Angular build outputs and caches
+**/dist/
+**/.angular/
+**/tmp/
+**/out-tsc/
+**/bazel-out/
+
+# E2E test
+**/cypress/videos/
+**/cypress/screenshots/
+
+# ==========================================
+# Backend (Python & FastAPI)
+# ==========================================
+# Virtual environments
+**/venv/
+**/env/
+**/.venv/
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# Pinecone, OpenAI, and other sensitive keys must NEVER be committed!
+*.pem
+
+# ==========================================
+# OS & IDE Files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==========================================
+# RAG Data / Uploads
+# ==========================================
+# Ignore downloaded models or temporary upload directories if you have them
+**/backend/uploads/
+**/models/

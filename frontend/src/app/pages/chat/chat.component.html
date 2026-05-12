@@ -1,0 +1,63 @@
+<div class="chat-wrapper">
+  <div class="glass-card chat-card">
+    <div class="chat-header">
+      <div class="header-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <h2>Financial Intelligence</h2>
+      </div>
+      <div class="status-indicator">
+        <span class="pulse"></span> Active
+      </div>
+    </div>
+
+    <div class="messages-container" #scrollMe>
+      <div class="welcome-message" *ngIf="messages.length === 0">
+        <div class="welcome-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </div>
+        <h3>How can I help you today?</h3>
+        <p>Ask questions about your uploaded financial documents to get AI-powered insights.</p>
+      </div>
+
+      <div *ngFor="let msg of messages" class="message-wrapper" [ngClass]="msg.type">
+        <div class="avatar">
+          <svg *ngIf="msg.type === 'assistant'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2z"></path><path d="M19 15v-3a2 2 0 0 0-2-2h-2V8a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v2H7a2 2 0 0 0-2 2v3"></path><path d="M5 19h14"></path><path d="M9 19v3"></path><path d="M15 19v3"></path></svg>
+          <svg *ngIf="msg.type === 'user'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="message-bubble">
+          {{ msg.content }}
+        </div>
+      </div>
+      
+      <div class="message-wrapper assistant loading-wrapper" *ngIf="loading">
+        <div class="avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2z"></path><path d="M19 15v-3a2 2 0 0 0-2-2h-2V8a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v2H7a2 2 0 0 0-2 2v3"></path><path d="M5 19h14"></path><path d="M9 19v3"></path><path d="M15 19v3"></path></svg>
+        </div>
+        <div class="message-bubble typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea 
+          [(ngModel)]="question"
+          (keypress)="onKeyPress($event)"
+          placeholder="Ask a question about your documents..."
+          [disabled]="loading"
+          class="chat-input"
+          rows="1"
+          #textInput></textarea>
+        <button 
+          (click)="sendMessage()" 
+          [disabled]="!question.trim() || loading"
+          class="send-btn"
+          title="Send message">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+      <div class="footer-hint">AI can make mistakes. Consider verifying important information.</div>
+    </div>
+  </div>
+</div>
